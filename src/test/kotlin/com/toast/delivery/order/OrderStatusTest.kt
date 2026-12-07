@@ -38,4 +38,16 @@ class OrderStatusTest {
 			OrderStatus.entries.forEach { assertFalse(terminal.canTransitionTo(it), "$terminal -> $it") }
 		}
 	}
+
+	@Test
+	fun `repeating the current status is a no-op, not a rejection`() {
+		OrderStatus.entries.forEach { assertEquals(Transition.NoOp, it.transitionTo(it), "$it") }
+		assertFalse(DELIVERED.canTransitionTo(DELIVERED))
+	}
+
+	@Test
+	fun `legal moves apply and illegal moves are rejected`() {
+		assertEquals(Transition.Apply(ACCEPTED), PLACED.transitionTo(ACCEPTED))
+		assertEquals(Transition.Rejected(DELIVERED, PICKED_UP), DELIVERED.transitionTo(PICKED_UP))
+	}
 }
