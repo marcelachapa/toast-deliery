@@ -9,10 +9,11 @@ import kotlin.test.assertTrue
 
 class OrderTest {
 
+	private val happyPath = listOf(ACCEPTED, DRIVER_REQUESTED, DRIVER_ASSIGNED, PICKED_UP, DELIVERED)
+
+	/** An order advanced along the happy path until it reaches [status]. */
 	private fun orderIn(status: OrderStatus) = Order().also { order ->
-		listOf(PLACED, ACCEPTED, DRIVER_ASSIGNED, PICKED_UP, DELIVERED)
-			.takeWhile { it != status }.drop(1).plus(status).filter { it != PLACED }
-			.forEach { order.transitionTo(it) }
+		happyPath.takeWhile { it != status }.plus(status).forEach(order::transitionTo)
 	}
 
 	@Test
@@ -32,6 +33,13 @@ class OrderTest {
 		val order = orderIn(DELIVERED)
 		assertFalse(order.transitionTo(DELIVERED))
 		assertEquals(DELIVERED, order.status)
+	}
+
+	@Test
+	fun `driver no-show sends the order back to DRIVER_REQUESTED`() {
+		val order = orderIn(DRIVER_ASSIGNED)
+		assertTrue(order.transitionTo(DRIVER_REQUESTED))
+		assertTrue(order.transitionTo(DRIVER_ASSIGNED))
 	}
 
 	@Test

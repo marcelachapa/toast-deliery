@@ -15,7 +15,7 @@ class OrderStatusTest {
 
 	@Test
 	fun `happy path moves forward one step at a time`() {
-		val path = listOf(PLACED, ACCEPTED, DRIVER_ASSIGNED, PICKED_UP, DELIVERED)
+		val path = listOf(PLACED, ACCEPTED, DRIVER_REQUESTED, DRIVER_ASSIGNED, PICKED_UP, DELIVERED)
 		path.zipWithNext().forEach { (from, to) -> assertTrue(from.canTransitionTo(to), "$from -> $to") }
 	}
 

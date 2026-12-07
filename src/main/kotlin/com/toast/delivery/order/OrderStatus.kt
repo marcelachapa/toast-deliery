@@ -13,9 +13,10 @@ enum class OrderStatus {
 	val allowedNext: Set<OrderStatus>
 		get() = when (this) {
 			PLACED -> setOf(ACCEPTED, CANCELLED)
-			ACCEPTED -> setOf(DRIVER_ASSIGNED, CANCELLED)
+			ACCEPTED -> setOf(DRIVER_REQUESTED, CANCELLED)
 			DRIVER_REQUESTED -> setOf(DRIVER_ASSIGNED, CANCELLED)
-			DRIVER_ASSIGNED -> setOf(PICKED_UP, CANCELLED)
+			// Back to DRIVER_REQUESTED when the assigned driver doesn't show.
+			DRIVER_ASSIGNED -> setOf(PICKED_UP, DRIVER_REQUESTED, CANCELLED)
 			PICKED_UP -> setOf(DELIVERED)
 			DELIVERED, CANCELLED -> emptySet()
 		}

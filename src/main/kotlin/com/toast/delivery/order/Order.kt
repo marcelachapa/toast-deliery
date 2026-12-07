@@ -17,22 +17,22 @@ class Order {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	final var id: Long? = null
-		private set
+	var id: Long? = null
+		protected set
 
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
-	final var status: OrderStatus = OrderStatus.PLACED
-		private set
+	var status: OrderStatus = OrderStatus.PLACED
+		protected set
 
 	/** Optimistic lock: concurrent duplicate updates can't both apply. */
 	@Version
-	final var version: Long = 0
-		private set
+	var version: Long = 0
+		protected set
 
 	@Column(name = "created_at", nullable = false, updatable = false)
-	final var createdAt: Instant = Instant.now()
-		private set
+	var createdAt: Instant = Instant.now()
+		protected set
 
 	/**
 	 * Moves the order to [next].
